@@ -18,6 +18,7 @@ interface LoyaltyContextType {
     register: (cedula: string, name: string, phone: string) => Promise<void>;
     addVisit: () => Promise<void>;
     redeemPrize: (levelId: string | number) => Promise<void>;
+    loginAsDemo: () => void;
     logout: () => void;
     isLoading: boolean;
 }
@@ -213,6 +214,19 @@ export function LoyaltyProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
+    const loginAsDemo = () => {
+        const demoUser: User = {
+            cedula: "DEMO-000",
+            name: "Cliente Demo",
+            visits: 0,
+            redeemedLevels: [],
+            createdAt: new Date().toISOString(),
+        };
+        setUser(demoUser);
+        localStorage.setItem("guayoyo_user", JSON.stringify(demoUser));
+        router.push("/dashboard");
+    };
+
     const logout = () => {
         setUser(null);
         localStorage.removeItem("guayoyo_user");
@@ -220,7 +234,7 @@ export function LoyaltyProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <LoyaltyContext.Provider value={{ user, login, register, addVisit, redeemPrize, logout, isLoading }}>
+        <LoyaltyContext.Provider value={{ user, login, register, addVisit, redeemPrize, loginAsDemo, logout, isLoading }}>
             {children}
         </LoyaltyContext.Provider>
     );
